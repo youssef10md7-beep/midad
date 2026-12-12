@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عالم المكتبات | مِداد</title>
+<meta name="description" content="تعريف المكتبة وأنواعها وتاريخها وخدماتها، وخطوات البحث في فهرس المكتبة.">
+<meta property="og:title" content="عالم المكتبات | مِداد">
+<meta property="og:site_name" content="مِداد | MIDAD">
+<meta property="og:locale" content="ar_EG">
+<meta name="theme-color" content="#111c32">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="تعريف المكتبة وأنواعها وتاريخها وخدماتها، وخطوات البحث في فهرس المكتبة.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://midad-topaz.vercel.app/assets/img/og.jpg">
+<meta property="og:url" content="https://midad-topaz.vercel.app/world-libraries.html">
+<link rel="canonical" href="https://midad-topaz.vercel.app/world-libraries.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">م</span>
+      <span class="brand-text"><span class="brand-name">مِداد</span><span class="brand-sub">MIDAD</span></span>
+    </a>
+    <nav class="nav"><a href="index.html">الرئيسية</a><a href="world-libraries.html" aria-current="page">عالم المكتبات</a><a href="cataloging.html">الفهرسة والتصنيف</a><a href="digital-libraries.html">المكتبات الرقمية</a><a href="heritage.html">التراث المصري</a><a href="ai-information.html">الذكاء الاصطناعي والمعلومات</a><a href="student-library.html">مكتبة الطالب</a><a href="about.html">عن المنصة</a></nav>
+    <div class="header-tools">
+      <label class="icon-btn" for="search-toggle" title="بحث في الموقع" aria-label="بحث في الموقع"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></label>
+      <label class="menu-label" for="menu-toggle" aria-label="القائمة"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></label>
+    </div>
+  </div>
+</header>
+<input type="checkbox" id="search-toggle" class="menu-toggle" hidden>
+<div class="search-panel">
+  <div class="wrap">
+    <div class="search-box">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+      <input id="q" type="search" placeholder="دوّر على قسم أو موضوع…" aria-label="بحث في الموقع">
+    </div>
+    <div class="search-results" id="results"></div>
+  </div>
+</div>
+<input type="checkbox" id="menu-toggle" class="menu-toggle" hidden>
+<div class="mobile-nav"><ul><li><a href="index.html">الرئيسية</a></li><li><a href="world-libraries.html" aria-current="page">عالم المكتبات</a></li><li><a href="cataloging.html">الفهرسة والتصنيف</a></li><li><a href="digital-libraries.html">المكتبات الرقمية</a></li><li><a href="heritage.html">التراث المصري</a></li><li><a href="ai-information.html">الذكاء الاصطناعي والمعلومات</a></li><li><a href="student-library.html">مكتبة الطالب</a></li><li><a href="about.html">عن المنصة</a></li></ul></div>
+<script>
+(function(){var pages=[{"u":"index.html","t":"الرئيسية","d":"نظرة عامة على منصة مِداد وأقسامها"},{"u":"world-libraries.html","t":"عالم المكتبات","d":"تعريف المكتبة وأنواعها وتاريخها وخدماتها والبحث في الفهارس"},{"u":"cataloging.html","t":"الفهرسة والتصنيف","d":"وصف مصادر المعلومات وتنظيمها ونظام ديوي العشري ورحلة الكتاب"},{"u":"digital-libraries.html","t":"المكتبات الرقمية","d":"مميزات المكتبات الرقمية وعيوبها وأشهر المكتبات ومصادرها"},{"u":"heritage.html","t":"التراث المصري","d":"التراث المادي وغير المادي ودور المكتبات في حفظه"},{"u":"ai-information.html","t":"الذكاء الاصطناعي والمعلومات","d":"تطبيقات الذكاء الاصطناعي في المكتبات ومميزاته وتحدياته"},{"u":"student-library.html","t":"مكتبة الطالب","d":"خطوات البحث الجامعي ومهارات الدراسة والتحقق من المعلومات وتوثيق المراجع"},{"u":"about.html","t":"عن المنصة","d":"رسالة مِداد وأهدافها وإعداد المنصة وحقوق الاستخدام"}];var q=document.getElementById('q'),out=document.getElementById('results');
+if(!q||!out)return;
+function render(){var v=q.value.trim();if(!v){out.innerHTML='';return;}
+var hits=pages.filter(function(p){return (p.t+' '+p.d).indexOf(v)>-1;});
+out.innerHTML=hits.length?hits.map(function(p){return '<a href="'+p.u+'">'+p.t+'<span>'+p.d+'</span></a>';}).join(''):'<p class="search-empty">مفيش نتائج مطابقة. جرّب كلمة تانية.</p>';}
+q.addEventListener('input',render);q.addEventListener('search',render);})();
+</script>
+<main>
+<section class="page-hero">
+  <div class="hero-media" style="background-image:url('assets/img/hero-library.jpg')"></div>
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <div class="breadcrumb"><a href="index.html">الرئيسية</a><span>/</span><span>عالم المكتبات</span></div>
+      
+      <h1>عالم المكتبات</h1>
+      <p>المكتبات مش مجرد أماكن مليانة كتب، لكنها مؤسسات معرفية بتجمع مصادر المعلومات وتنظمها وتحافظ عليها.</p>
+    </div>
+  </div>
+</section>
+<div class="wrap"><div class="lead-card"><strong>في الصفحة دي</strong> هنتعرف على عالم المكتبات، وأنواعها، وتاريخها، وأهم خدماتها، ودورها في نشر المعرفة وخدمة المجتمع. ومع التطور التكنولوجي اتغير دور المكتبات؛ فأصبحت بتقدم خدمات تقليدية ورقمية، وبتتيح الوصول إلى الكتب والمراجع والمخطوطات وقواعد البيانات من أماكن مختلفة.</div></div>
+<section class="section">
+  <div class="wrap">
+    <div class="head-start"><span class="kicker">التعريف</span><h2>ما هي المكتبة؟</h2><p>المكتبة مؤسسة ثقافية وتعليمية، ودورها أوسع من إعارة الكتب.</p></div>
+    <div class="duo">
+      <div class="panel"><p>المكتبة مؤسسة ثقافية وتعليمية تهتم بجمع مصادر المعلومات وتنظيمها وحفظها وإتاحتها للمستفيدين، سواء كانت كتبًا مطبوعة أو دوريات أو مخطوطات أو مصادر إلكترونية.</p><p>ولا يقتصر دور المكتبة على إعارة الكتب فقط، بل يمتد إلى دعم التعليم والبحث العلمي، وتنمية مهارات القراءة، ومساعدة الأفراد على الوصول إلى المعلومات الموثوقة.</p></div>
+      <div class="panel panel-navy"><div class="callout"><strong>الهدف الأساسي للمكتبة:</strong> توصيل المعرفة إلى المستفيد المناسب، في الوقت المناسب، بالطريقة المناسبة.</div></div>
+    </div>
+  </div>
+</section>
+<section class="section section-cream">
+  <div class="wrap">
+    <div class="section-head"><span class="kicker">الأنواع</span><h2>تعرّف على أنواع المكتبات</h2><p>لكل نوع من المكتبات جمهوره ووظيفته ومصادره.</p></div>
+    <div class="cards">
+      <div class="card"><span class="card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M12 3l8 5H4z"/></svg></span>
+      <h3>المكتبات العامة</h3>
+      <p>بتقدم خدماتها لمختلف أفراد المجتمع، وبتشجع على القراءة والتعلم المستمر، وبتتيح مصادر متنوعة للمعرفة والثقافة.</p>
+      </div>
+      <div class="card"><span class="card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 9 12 4 2 9l10 5z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/></svg></span>
+      <h3>المكتبات الجامعية</h3>
+      <p>بتخدم الطلاب وأعضاء هيئة التدريس والباحثين، وبتوفر الكتب والمراجع والدوريات وقواعد البيانات اللازمة للدراسة والبحث العلمي.</p>
+      </div>
+      <div class="card"><span class="card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
+      <h3>المكتبات الرقمية</h3>
+      <p>بتتيح الوصول إلى الكتب الإلكترونية والمقالات والمصادر الرقمية عبر الإنترنت، وبتساعد المستخدمين في البحث عن المعلومات من أي مكان.</p>
+      </div>
+      <div class="card"><span class="card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5h5.5A3.5 3.5 0 0 1 13 8v12a2.5 2.5 0 0 0-2.5-2.5H4z"/><path d="M20 4.5h-5.5A3.5 3.5 0 0 0 11 8v12a2.5 2.5 0 0 1 2.5-2.5H20z"/></svg></span>
+      <h3>المكتبات المدرسية</h3>
+      <p>بتساعد الطلاب على تنمية مهارات القراءة والبحث، وبتوفر الكتب والقصص والمواد التعليمية المناسبة لمراحلهم الدراسية.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="head-start"><span class="kicker">التاريخ</span><h2>رحلة المكتبات عبر التاريخ</h2><p>من ألواح الطين إلى المكتبات الحديثة.</p></div>
+    <ul class="timeline">
+      <li><h3>العصور القديمة</h3><p>حفظ النصوص على ألواح الطين والبردي والمخطوطات، حيث جُمعت النصوص وسُجلت المعرفة.</p></li>
+      <li><h3>العصر الذهبي للحضارة الإسلامية</h3><p>ازدهار المكتبات ومراكز الترجمة والبحث، ومن أشهرها بيت الحكمة في بغداد.</p></li>
+      <li><h3>العصر الحديث</h3><p>انتشار المكتبات العامة والجامعية، ثم ظهور المكتبات الرقمية وقواعد البيانات الإلكترونية.</p></li>
+    </ul>
+  </div>
+</section>
+<section class="section section-cream">
+  <div class="wrap">
+    <div class="section-head"><span class="kicker">الخدمات</span><h2>ماذا تقدم المكتبات لروّادها؟</h2></div>
+    <div class="cards">
+      <div class="card"><span class="card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5h5.5A3.5 3.5 0 0 1 13 8v12a2.5 2.5 0 0 0-2.5-2.5H4z"/><path d="M20 4.5h-5.5A3.5 3.5 0 0 0 11 8v12a2.5 2.5 0 0 1 2.5-2.5H20z"/></svg></span>
+      <h3>الإعارة والاستعارة</h3>
+      <p>إتاحة الكتب للقراءة داخل المكتبة أو استعارتها لفترة محددة.</p>
+      </div>
+      <div class="card"><span class="card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></span>
+      <h3>البحث واسترجاع المعلومات</h3>
+      <p>الوصول إلى المصادر بالبحث في الفهارس وقواعد البيانات.</p>
+      </div>
+      <div class="card"><span class="card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 13 9 5 9-5"/></svg></span>
+      <h3>تنظيم مصادر المعرفة</h3>
+      <p>فهرسة المصادر وتصنيفها وترتيبها لتسهيل الوصول إليها.</p>
+      </div>
+      <div class="card"><span class="card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 5.2a3.5 3.5 0 0 1 0 6.6M17.5 20a6.5 6.5 0 0 0-2-4.7"/></svg></span>
+      <h3>دعم التعليم والثقافة</h3>
+      <p>أنشطة وفعاليات وخدمات بتدعم القراءة والبحث العلمي.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="head-start"><span class="kicker">خطوات عملية</span><h2>إزاي تلاقي الكتاب اللي بتدور عليه؟</h2><p>فهارس المكتبات الإلكترونية بتساعدك توصل للكتاب من خلال عنوانه أو اسم مؤلفه أو موضوعه.</p></div>
+    <div class="steps">
+      <div class="step">
+        <span class="step-num">1</span>
+        <div><h3>افتح موقع المكتبة أو الفهرس الإلكتروني</h3><p>من صفحة المكتبة على الإنترنت أو من داخل المكتبة.</p></div>
+      </div>
+      <div class="step">
+        <span class="step-num">2</span>
+        <div><h3>اكتب عنوان الكتاب أو اسم المؤلف</h3><p>في مربع البحث في الفهرس.</p></div>
+      </div>
+      <div class="step">
+        <span class="step-num">3</span>
+        <div><h3>راجع نتائج البحث</h3><p>وتأكد من بيانات المصدر: المؤلف، الناشر، سنة النشر.</p></div>
+      </div>
+      <div class="step">
+        <span class="step-num">4</span>
+        <div><h3>تعرّف على رقم التصنيف</h3><p>أو مكان وجود الكتاب على الرف.</p></div>
+      </div>
+      <div class="step">
+        <span class="step-num">5</span>
+        <div><h3>استخدم بيانات المصدر</h3><p>للوصول إليه أو طلبه من المكتبة.</p></div>
+      </div>
+      <div class="step step-tip">
+        <span class="step-num"></span>
+        <div><h3>نصيحة</h3><p>كل ما كانت كلمات البحث أكثر تحديدًا، زادت فرص الوصول إلى المصدر المناسب.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section section-cream">
+  <div class="wrap">
+    <div class="section-head"><span class="kicker">مصادر خارجية</span><h2>اكتشف عالم المكتبات من مصادر موثوقة</h2><p>مواقع ومؤسسات مكتبية بتتيح مصادر متنوعة وأحدث التطورات في المجال.</p></div>
+    <div class="tools">
+      <a class="tool" href="https://search.worldcat.org" target="_blank" rel="noopener">
+        <span class="tool-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18-3-3-3-15 0-18"/></svg></span>
+        <span>WorldCat<small>الفهرس العالمي</small></span>
+      </a>
+      <a class="tool" href="https://www.loc.gov" target="_blank" rel="noopener">
+        <span class="tool-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M12 3l8 5H4z"/></svg></span>
+        <span>مكتبة الكونغرس الأمريكية<small>loc.gov</small></span>
+      </a>
+      <a class="tool" href="https://www.ekb.eg" target="_blank" rel="noopener">
+        <span class="tool-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 13.5a4.5 4.5 0 0 0 6.4 0l1.8-1.8a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M13.5 10.5a4.5 4.5 0 0 0-6.4 0l-1.8 1.8a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg></span>
+        <span>بنك المعرفة المصري<small>ekb.eg</small></span>
+      </a>
+      <a class="tool" href="https://www.ifla.org" target="_blank" rel="noopener">
+        <span class="tool-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 5.2a3.5 3.5 0 0 1 0 6.6M17.5 20a6.5 6.5 0 0 0-2-4.7"/></svg></span>
+        <span>IFLA<small>الاتحاد الدولي لجمعيات ومؤسسات المكتبات</small></span>
+      </a>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><span class="kicker">أقسام ذات صلة</span><h2>كمّل من هنا</h2></div>
+    <div class="related"><a href="cataloging.html">الفهرسة والتصنيف <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><a href="digital-libraries.html">المكتبات الرقمية <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><a href="heritage.html">التراث المصري <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">م</span>
+          <span class="brand-text"><span class="brand-name">مِداد</span><span class="brand-sub">MIDAD</span></span>
+        </a>
+        <p>منصة معرفية تعليمية في علم المكتبات والمعلومات، الفهرسة والتصنيف، المكتبات الرقمية، التراث المصري، والذكاء الاصطناعي في إدارة المعلومات.</p>
+      </div>
+      <div class="footer-col">
+        <h3>الأقسام</h3>
+        <ul><li><a href="world-libraries.html">عالم المكتبات</a></li><li><a href="cataloging.html">الفهرسة والتصنيف</a></li><li><a href="digital-libraries.html">المكتبات الرقمية</a></li><li><a href="heritage.html">التراث المصري</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h3>المنصة</h3>
+        <ul><li><a href="ai-information.html">الذكاء الاصطناعي والمعلومات</a></li><li><a href="student-library.html">مكتبة الطالب</a></li><li><a href="about.html">عن المنصة</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h3>تواصل</h3>
+        <ul class="footer-contact">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7.5 9 6 9-6"/></svg><a href="mailto:youssef10md7@gmail.com">youssef10md7@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 مِداد — كل الحقوق محفوظة</span>
+      <span>إعداد وتصميم: يوسف محمد محمود وعمرو خالد فتحي</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

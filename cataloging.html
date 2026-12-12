@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الفهرسة والتصنيف | مِداد</title>
+<meta name="description" content="مفاهيم الفهرسة والتصنيف، والمقارنة بينهما، ونظام ديوي العشري، ورحلة الكتاب داخل المكتبة.">
+<meta property="og:title" content="الفهرسة والتصنيف | مِداد">
+<meta property="og:site_name" content="مِداد | MIDAD">
+<meta property="og:locale" content="ar_EG">
+<meta name="theme-color" content="#111c32">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="مفاهيم الفهرسة والتصنيف، والمقارنة بينهما، ونظام ديوي العشري، ورحلة الكتاب داخل المكتبة.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://midad-topaz.vercel.app/assets/img/og.jpg">
+<meta property="og:url" content="https://midad-topaz.vercel.app/cataloging.html">
+<link rel="canonical" href="https://midad-topaz.vercel.app/cataloging.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">م</span>
+      <span class="brand-text"><span class="brand-name">مِداد</span><span class="brand-sub">MIDAD</span></span>
+    </a>
+    <nav class="nav"><a href="index.html">الرئيسية</a><a href="world-libraries.html">عالم المكتبات</a><a href="cataloging.html" aria-current="page">الفهرسة والتصنيف</a><a href="digital-libraries.html">المكتبات الرقمية</a><a href="heritage.html">التراث المصري</a><a href="ai-information.html">الذكاء الاصطناعي والمعلومات</a><a href="student-library.html">مكتبة الطالب</a><a href="about.html">عن المنصة</a></nav>
+    <div class="header-tools">
+      <label class="icon-btn" for="search-toggle" title="بحث في الموقع" aria-label="بحث في الموقع"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></label>
+      <label class="menu-label" for="menu-toggle" aria-label="القائمة"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></label>
+    </div>
+  </div>
+</header>
+<input type="checkbox" id="search-toggle" class="menu-toggle" hidden>
+<div class="search-panel">
+  <div class="wrap">
+    <div class="search-box">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+      <input id="q" type="search" placeholder="دوّر على قسم أو موضوع…" aria-label="بحث في الموقع">
+    </div>
+    <div class="search-results" id="results"></div>
+  </div>
+</div>
+<input type="checkbox" id="menu-toggle" class="menu-toggle" hidden>
+<div class="mobile-nav"><ul><li><a href="index.html">الرئيسية</a></li><li><a href="world-libraries.html">عالم المكتبات</a></li><li><a href="cataloging.html" aria-current="page">الفهرسة والتصنيف</a></li><li><a href="digital-libraries.html">المكتبات الرقمية</a></li><li><a href="heritage.html">التراث المصري</a></li><li><a href="ai-information.html">الذكاء الاصطناعي والمعلومات</a></li><li><a href="student-library.html">مكتبة الطالب</a></li><li><a href="about.html">عن المنصة</a></li></ul></div>
+<script>
+(function(){var pages=[{"u":"index.html","t":"الرئيسية","d":"نظرة عامة على منصة مِداد وأقسامها"},{"u":"world-libraries.html","t":"عالم المكتبات","d":"تعريف المكتبة وأنواعها وتاريخها وخدماتها والبحث في الفهارس"},{"u":"cataloging.html","t":"الفهرسة والتصنيف","d":"وصف مصادر المعلومات وتنظيمها ونظام ديوي العشري ورحلة الكتاب"},{"u":"digital-libraries.html","t":"المكتبات الرقمية","d":"مميزات المكتبات الرقمية وعيوبها وأشهر المكتبات ومصادرها"},{"u":"heritage.html","t":"التراث المصري","d":"التراث المادي وغير المادي ودور المكتبات في حفظه"},{"u":"ai-information.html","t":"الذكاء الاصطناعي والمعلومات","d":"تطبيقات الذكاء الاصطناعي في المكتبات ومميزاته وتحدياته"},{"u":"student-library.html","t":"مكتبة الطالب","d":"خطوات البحث الجامعي ومهارات الدراسة والتحقق من المعلومات وتوثيق المراجع"},{"u":"about.html","t":"عن المنصة","d":"رسالة مِداد وأهدافها وإعداد المنصة وحقوق الاستخدام"}];var q=document.getElementById('q'),out=document.getElementById('results');
+if(!q||!out)return;
+function render(){var v=q.value.trim();if(!v){out.innerHTML='';return;}
+var hits=pages.filter(function(p){return (p.t+' '+p.d).indexOf(v)>-1;});
+out.innerHTML=hits.length?hits.map(function(p){return '<a href="'+p.u+'">'+p.t+'<span>'+p.d+'</span></a>';}).join(''):'<p class="search-empty">مفيش نتائج مطابقة. جرّب كلمة تانية.</p>';}
+q.addEventListener('input',render);q.addEventListener('search',render);})();
+</script>
+<main>
+<section class="page-hero">
+  <div class="hero-media" style="background-image:url('assets/img/catalog.jpg')"></div>
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <div class="breadcrumb"><a href="index.html">الرئيسية</a><span>/</span><span>الفهرسة والتصنيف</span></div>
+      
+      <h1>الفهرسة والتصنيف</h1>
+      <p>تنظيم مصادر المعرفة ووصفها وترتيبها، وتسهيل الوصول إليها واسترجاعها بسرعة ودقة.</p>
+    </div>
+  </div>
+</section>
+<div class="wrap"><div class="lead-card"><strong>الفهرسة والتصنيف</strong> من العمليات الأساسية في علم المكتبات والمعلومات، حيث تساعدان على تنظيم مصادر المعرفة وتسهيل الوصول إليها واسترجاعها بسرعة ودقة. وتتناول هذه الصفحة أهم المفاهيم والأنظمة المستخدمة في وصف الكتب والمواد المعلوماتية وترتيبها داخل المكتبات التقليدية والرقمية.</div></div>
+<section class="section">
+  <div class="wrap">
+    <div class="head-start"><span class="kicker">المفاهيم</span><h2>ما المقصود بالفهرسة والتصنيف؟</h2></div>
+    <div class="duo">
+      <div class="panel"><h3>الفهرسة</h3><p>هي عملية وصف مصادر المعلومات وتسجيل بياناتها، مثل اسم المؤلف وعنوان الكتاب وبيانات النشر، لمساعدة المستفيد على العثور عليها بسهولة.</p></div>
+      <div class="panel"><h3>التصنيف</h3><p>هو تنظيم مصادر المعلومات في مجموعات وفقًا لموضوعاتها، باستخدام رموز أو أرقام تساعد على تحديد مكان كل مصدر داخل المكتبة.</p></div>
+    </div>
+  </div>
+</section>
+<section class="section section-cream">
+  <div class="wrap">
+    <div class="section-head"><span class="kicker">مقارنة</span><h2>الفرق بين الفهرسة والتصنيف</h2><p>أربعة أوجه توضح الفرق بين العمليتين.</p></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>وجه المقارنة</th><th>الفهرسة</th><th>التصنيف</th></tr></thead>
+        <tbody><tr><td>التعريف</td><td>وصف مصدر المعلومات وتسجيل بياناته</td><td>تجميع المصادر حسب موضوعاتها</td></tr><tr><td>الهدف</td><td>تسهيل العثور على الكتاب والتمييز بين المصادر</td><td>تحديد مكان الكتاب وترتيبه</td></tr><tr><td>أمثلة</td><td>اسم المؤلف، العنوان، بيانات النشر</td><td>رقم ديوي أو رمز التصنيف</td></tr><tr><td>النتيجة</td><td>سجل ببليوجرافي يساعد في البحث</td><td>رقم أو رمز يحدد مكان المصدر</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="head-start"><span class="kicker">نظام التصنيف</span><h2>كيف يعمل نظام ديوي العشري؟</h2></div>
+    <div class="panel"><p>يُعد نظام ديوي العشري من أشهر أنظمة تصنيف الكتب في المكتبات، حيث يقسم المعرفة إلى عشرة أقسام رئيسية، ويُخصّص لكل قسم رقم يساعد على تحديد موضوع الكتاب ومكانه على الرف.</p></div>
+  </div>
+</section>
+<section class="section section-cream">
+  <div class="wrap">
+    <div class="section-head"><span class="kicker">رحلة الكتاب</span><h2>رحلة الكتاب داخل المكتبة</h2><p>يمر الكتاب بعدة مراحل قبل أن يصل إلى القارئ.</p></div>
+    <div class="steps">
+      <div class="step">
+        <span class="step-num">1</span>
+        <div><h3>اقتناء الكتاب</h3><p>اختيار الكتب وتوفيرها للمكتبة.</p></div>
+      </div>
+      <div class="step">
+        <span class="step-num">2</span>
+        <div><h3>فهرسة الكتاب</h3><p>تسجيل بيانات الكتاب ومؤلفه.</p></div>
+      </div>
+      <div class="step">
+        <span class="step-num">3</span>
+        <div><h3>تصنيف الكتاب</h3><p>تحديد موضوع الكتاب ورقم تصنيفه.</p></div>
+      </div>
+      <div class="step">
+        <span class="step-num">4</span>
+        <div><h3>وصول الكتاب للقارئ</h3><p>إتاحة الكتاب للبحث والقراءة أو الإعارة.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><span class="kicker">مصادر خارجية</span><h2>اكتشف المزيد</h2><p>للتعمق في مجال الفهرسة والتصنيف، يمكنك الاستعانة بالمصادر التالية للتعرف على المعايير الدولية لتنظيم مصادر المعلومات، واستكشاف أنظمة التصنيف المستخدمة في المكتبات حول العالم.</p></div>
+    <div class="tools">
+      <a class="tool" href="https://www.loc.gov" target="_blank" rel="noopener">
+        <span class="tool-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M12 3l8 5H4z"/></svg></span>
+        <span>تصنيف مكتبة الكونغرس<small>loc.gov</small></span>
+      </a>
+      <a class="tool" href="https://www.oclc.org/en/dewey.html" target="_blank" rel="noopener">
+        <span class="tool-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 13 9 5 9-5"/></svg></span>
+        <span>نظام ديوي العشري<small>oclc.org</small></span>
+      </a>
+      <a class="tool" href="https://search.worldcat.org" target="_blank" rel="noopener">
+        <span class="tool-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18-3-3-3-15 0-18"/></svg></span>
+        <span>WorldCat<small>الفهرس العالمي</small></span>
+      </a>
+    </div>
+  </div>
+</section>
+<section class="section section-cream">
+  <div class="wrap">
+    <div class="section-head"><span class="kicker">أقسام ذات صلة</span><h2>كمّل من هنا</h2></div>
+    <div class="related"><a href="world-libraries.html">عالم المكتبات <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><a href="digital-libraries.html">المكتبات الرقمية <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><a href="ai-information.html">الذكاء الاصطناعي والمعلومات <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">م</span>
+          <span class="brand-text"><span class="brand-name">مِداد</span><span class="brand-sub">MIDAD</span></span>
+        </a>
+        <p>منصة معرفية تعليمية في علم المكتبات والمعلومات، الفهرسة والتصنيف، المكتبات الرقمية، التراث المصري، والذكاء الاصطناعي في إدارة المعلومات.</p>
+      </div>
+      <div class="footer-col">
+        <h3>الأقسام</h3>
+        <ul><li><a href="world-libraries.html">عالم المكتبات</a></li><li><a href="cataloging.html">الفهرسة والتصنيف</a></li><li><a href="digital-libraries.html">المكتبات الرقمية</a></li><li><a href="heritage.html">التراث المصري</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h3>المنصة</h3>
+        <ul><li><a href="ai-information.html">الذكاء الاصطناعي والمعلومات</a></li><li><a href="student-library.html">مكتبة الطالب</a></li><li><a href="about.html">عن المنصة</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h3>تواصل</h3>
+        <ul class="footer-contact">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7.5 9 6 9-6"/></svg><a href="mailto:youssef10md7@gmail.com">youssef10md7@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 مِداد — كل الحقوق محفوظة</span>
+      <span>إعداد وتصميم: يوسف محمد محمود وعمرو خالد فتحي</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

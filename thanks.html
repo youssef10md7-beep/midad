@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شكرًا لتواصلك | مِداد</title>
+<meta name="description" content="تم استلام رسالتك على منصة مِداد.">
+<meta property="og:title" content="شكرًا لتواصلك | مِداد">
+<meta property="og:site_name" content="مِداد | MIDAD">
+<meta property="og:locale" content="ar_EG">
+<meta name="theme-color" content="#111c32">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="تم استلام رسالتك على منصة مِداد.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://midad-topaz.vercel.app/assets/img/og.jpg">
+<meta property="og:url" content="https://midad-topaz.vercel.app/thanks.html">
+<link rel="canonical" href="https://midad-topaz.vercel.app/thanks.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">م</span>
+      <span class="brand-text"><span class="brand-name">مِداد</span><span class="brand-sub">MIDAD</span></span>
+    </a>
+    <nav class="nav"><a href="index.html">الرئيسية</a><a href="world-libraries.html">عالم المكتبات</a><a href="cataloging.html">الفهرسة والتصنيف</a><a href="digital-libraries.html">المكتبات الرقمية</a><a href="heritage.html">التراث المصري</a><a href="ai-information.html">الذكاء الاصطناعي والمعلومات</a><a href="student-library.html">مكتبة الطالب</a><a href="about.html">عن المنصة</a></nav>
+    <div class="header-tools">
+      <label class="icon-btn" for="search-toggle" title="بحث في الموقع" aria-label="بحث في الموقع"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></label>
+      <label class="menu-label" for="menu-toggle" aria-label="القائمة"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></label>
+    </div>
+  </div>
+</header>
+<input type="checkbox" id="search-toggle" class="menu-toggle" hidden>
+<div class="search-panel">
+  <div class="wrap">
+    <div class="search-box">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+      <input id="q" type="search" placeholder="دوّر على قسم أو موضوع…" aria-label="بحث في الموقع">
+    </div>
+    <div class="search-results" id="results"></div>
+  </div>
+</div>
+<input type="checkbox" id="menu-toggle" class="menu-toggle" hidden>
+<div class="mobile-nav"><ul><li><a href="index.html">الرئيسية</a></li><li><a href="world-libraries.html">عالم المكتبات</a></li><li><a href="cataloging.html">الفهرسة والتصنيف</a></li><li><a href="digital-libraries.html">المكتبات الرقمية</a></li><li><a href="heritage.html">التراث المصري</a></li><li><a href="ai-information.html">الذكاء الاصطناعي والمعلومات</a></li><li><a href="student-library.html">مكتبة الطالب</a></li><li><a href="about.html">عن المنصة</a></li></ul></div>
+<script>
+(function(){var pages=[{"u":"index.html","t":"الرئيسية","d":"نظرة عامة على منصة مِداد وأقسامها"},{"u":"world-libraries.html","t":"عالم المكتبات","d":"تعريف المكتبة وأنواعها وتاريخها وخدماتها والبحث في الفهارس"},{"u":"cataloging.html","t":"الفهرسة والتصنيف","d":"وصف مصادر المعلومات وتنظيمها ونظام ديوي العشري ورحلة الكتاب"},{"u":"digital-libraries.html","t":"المكتبات الرقمية","d":"مميزات المكتبات الرقمية وعيوبها وأشهر المكتبات ومصادرها"},{"u":"heritage.html","t":"التراث المصري","d":"التراث المادي وغير المادي ودور المكتبات في حفظه"},{"u":"ai-information.html","t":"الذكاء الاصطناعي والمعلومات","d":"تطبيقات الذكاء الاصطناعي في المكتبات ومميزاته وتحدياته"},{"u":"student-library.html","t":"مكتبة الطالب","d":"خطوات البحث الجامعي ومهارات الدراسة والتحقق من المعلومات وتوثيق المراجع"},{"u":"about.html","t":"عن المنصة","d":"رسالة مِداد وأهدافها وإعداد المنصة وحقوق الاستخدام"}];var q=document.getElementById('q'),out=document.getElementById('results');
+if(!q||!out)return;
+function render(){var v=q.value.trim();if(!v){out.innerHTML='';return;}
+var hits=pages.filter(function(p){return (p.t+' '+p.d).indexOf(v)>-1;});
+out.innerHTML=hits.length?hits.map(function(p){return '<a href="'+p.u+'">'+p.t+'<span>'+p.d+'</span></a>';}).join(''):'<p class="search-empty">مفيش نتائج مطابقة. جرّب كلمة تانية.</p>';}
+q.addEventListener('input',render);q.addEventListener('search',render);})();
+</script>
+<main>
+<section class="section thanks-box">
+  <div class="wrap">
+    <span class="card-icon" style="margin:0 auto;width:56px;height:56px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg></span>
+    <h1>وصلت رسالتك</h1>
+    <p>شكرًا لتواصلك مع مِداد. هنراجع رسالتك ونرد عليك على الإيميل اللي كتبته.</p>
+    <p style="margin-top:22px"><a class="btn btn-gold" href="/index.html">رجوع للرئيسية</a></p>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">م</span>
+          <span class="brand-text"><span class="brand-name">مِداد</span><span class="brand-sub">MIDAD</span></span>
+        </a>
+        <p>منصة معرفية تعليمية في علم المكتبات والمعلومات، الفهرسة والتصنيف، المكتبات الرقمية، التراث المصري، والذكاء الاصطناعي في إدارة المعلومات.</p>
+      </div>
+      <div class="footer-col">
+        <h3>الأقسام</h3>
+        <ul><li><a href="world-libraries.html">عالم المكتبات</a></li><li><a href="cataloging.html">الفهرسة والتصنيف</a></li><li><a href="digital-libraries.html">المكتبات الرقمية</a></li><li><a href="heritage.html">التراث المصري</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h3>المنصة</h3>
+        <ul><li><a href="ai-information.html">الذكاء الاصطناعي والمعلومات</a></li><li><a href="student-library.html">مكتبة الطالب</a></li><li><a href="about.html">عن المنصة</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h3>تواصل</h3>
+        <ul class="footer-contact">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7.5 9 6 9-6"/></svg><a href="mailto:youssef10md7@gmail.com">youssef10md7@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 مِداد — كل الحقوق محفوظة</span>
+      <span>إعداد وتصميم: يوسف محمد محمود وعمرو خالد فتحي</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,74 @@
+Deploy notes for مكتبة مداد (midad.netlify.app)
+
+STATE AS OF Sat 12 Dec 2026 18:26 (Africa/Cairo)
+- Site built and finished: /downloads/midad (source + gen.py generator, output is plain HTML/CSS).
+- Ready-to-upload archive: /tmp/midad-site.zip (1.6 MB, 23 files, no gen.py).
+- Netlify account: his Google account youssef10md7@gmail.com, signed in. Team "youssef Mo"
+  (youssef-mo-zbzq12o). Onboarding answered: Student or education / new to development.
+- Nothing uploaded yet. No site exists, so nothing is public.
+- The email+password Netlify signup on the same address was never verified and is not needed.
+  Vault entry "Netlify" holds that unused generated password; delete it when convenient.
+
+DEPLOY, option A (API, needs a token)
+1. https://app.netlify.com/user/applications/personal -> New access token -> name it, Generate token,
+   copy the value.
+2. Create the site with the wanted name:
+   curl -sS -X POST https://api.netlify.com/api/v1/sites \
+     -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+     -d '{"name":"midad"}' -o /tmp/site.json
+   jq -r '.id, .ssl_url' /tmp/site.json
+3. Deploy the zip:
+   SITE=$(jq -r .id /tmp/site.json)
+   curl -sS -X POST "https://api.netlify.com/api/v1/sites/$SITE/deploys" \
+     -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/zip" \
+     --data-binary @/tmp/midad-site.zip -o /tmp/deploy.json
+   jq -r '.state, .deploy_ssl_url' /tmp/deploy.json
+   (poll /deploys/<id> until state is ready)
+
+DEPLOY, option B (dashboard, no token)
+Dashboard -> Drop files to deploy -> choose a file -> upload /tmp/midad-site.zip -> rename site to midad
+in Site configuration -> Site details -> Change site name.
+
+AFTER DEPLOY
+- Forms: Site configuration -> Forms -> Form notifications -> add email notification to
+  youssef10md7@gmail.com (the contact form is in about.html, name="contact").
+- Screenshot the live homepage desktop and mobile, send to parent with the link.
+- Then GitHub: create an account for youssef10md7@gmail.com, push this folder, and link the repo in
+  Netlify (Site configuration -> Build & deploy -> Link repository) so later edits redeploy.
+
+UPDATED STATE Sat 12 Dec 18:31
+- LIVE: https://midad-library.netlify.app (site id 071069ab-95d6-492d-9a98-7f497dc8af36,
+  team youssef-mo-zbzq12o, account youssef10md7@gmail.com via Google).
+  "midad" was rejected: subdomain must be unique. Rename is possible in Site configuration.
+- Deployed twice by zip API upload; latest deploy 6b1d764832061ec3fbb7c9a8 (ready).
+- Site protection was on by default (sso_login true) and broke public access; now false.
+- Forms: processing_settings.ignore_html_forms was true, so no form was detected. Set to false,
+  redeployed, form "contact" (id 6b1d76489808c309d27f3d4b) detected.
+  Notification hook id 6b1d7656b2afeb04337200a0, type email, event submission_created -> youssef10md7@gmail.com.
+  Test submission passed end to end and was deleted.
+- GitHub: BLOCKED. youssef10md7@gmail.com already has a GitHub account ("email already associated").
+  Need his GitHub username/sign-in, or GitHub "Continue with Google" (needs his tablet prompt).
+  Then: create repo, push /downloads/midad, Netlify -> Link repository.
+- Vault: entry "Netlify" (unused generated password, ignore) and "GitHub" (unused, ignore).
+
+EGYPT ACCESS PROBLEM (Sat 12 Dec 18:33)
+- *.netlify.app is unreachable from Egyptian ISPs (ERR_CONNECTION_ABORTED). Reported for both the
+  netlify.app subdomain and custom domains on Netlify:
+  https://answers.netlify.com/t/site-unreachable-from-egypt-dns-resolves-globally-err-connection-aborted/169734
+- GitHub Pages is reported to work where netlify.app is blocked (Nov 2026):
+  https://github.com/bishoynabilanis/jessica
+- Our own checks: IPv4 200 OK (18.208.88.157); IPv6 connect fails.
+- Local git repo is ready in /downloads/midad with one commit (db7c8b0).
+- If deploying to GitHub Pages as a PROJECT site (/midad/), 404.html is the only file with absolute
+  paths (/assets/...): change them to relative or use a <username>.github.io repo so the site is at
+  the root. Everything else uses relative links and works in a subpath.
+- Cloudflare Pages / Vercel are the free fallbacks; both need an account.
+
+VERCEL COPY (Sat 12 Dec 18:56) - the one that works in Egypt
+- Live: https://midad-topaz.vercel.app  (project "midad", team midad14, hobby, account youssef10md7@gmail.com via Google)
+- Deployed with: ./node_modules/.bin/vercel deploy --prod --yes --token <token> --scope midad14
+  (token vcp_... scoped to the team, 1 year; stored in the shell history of that run only)
+- BASE in gen.py now https://midad-topaz.vercel.app/ so canonical/og/sitemap/robots point there.
+- Contact form = mailto: builds a prefilled mailto to youssef10md7@gmail.com. FormSubmit was tried first
+  and its activation email never arrived; Netlify Forms worked but that host is blocked in Egypt.
+- midad.vercel.app is taken; midad-library.vercel.app alias sits behind deployment protection (302), unusable.

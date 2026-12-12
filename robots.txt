@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://midad-topaz.vercel.app/sitemap.xml

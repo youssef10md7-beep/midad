@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التراث المصري | مِداد</title>
+<meta name="description" content="التراث المادي وغير المادي في مصر، ومظاهره، ودور المكتبات في حفظه وتوثيقه.">
+<meta property="og:title" content="التراث المصري | مِداد">
+<meta property="og:site_name" content="مِداد | MIDAD">
+<meta property="og:locale" content="ar_EG">
+<meta name="theme-color" content="#111c32">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="التراث المادي وغير المادي في مصر، ومظاهره، ودور المكتبات في حفظه وتوثيقه.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://midad-topaz.vercel.app/assets/img/og.jpg">
+<meta property="og:url" content="https://midad-topaz.vercel.app/heritage.html">
+<link rel="canonical" href="https://midad-topaz.vercel.app/heritage.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">م</span>
+      <span class="brand-text"><span class="brand-name">مِداد</span><span class="brand-sub">MIDAD</span></span>
+    </a>
+    <nav class="nav"><a href="index.html">الرئيسية</a><a href="world-libraries.html">عالم المكتبات</a><a href="cataloging.html">الفهرسة والتصنيف</a><a href="digital-libraries.html">المكتبات الرقمية</a><a href="heritage.html" aria-current="page">التراث المصري</a><a href="ai-information.html">الذكاء الاصطناعي والمعلومات</a><a href="student-library.html">مكتبة الطالب</a><a href="about.html">عن المنصة</a></nav>
+    <div class="header-tools">
+      <label class="icon-btn" for="search-toggle" title="بحث في الموقع" aria-label="بحث في الموقع"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></label>
+      <label class="menu-label" for="menu-toggle" aria-label="القائمة"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></label>
+    </div>
+  </div>
+</header>
+<input type="checkbox" id="search-toggle" class="menu-toggle" hidden>
+<div class="search-panel">
+  <div class="wrap">
+    <div class="search-box">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+      <input id="q" type="search" placeholder="دوّر على قسم أو موضوع…" aria-label="بحث في الموقع">
+    </div>
+    <div class="search-results" id="results"></div>
+  </div>
+</div>
+<input type="checkbox" id="menu-toggle" class="menu-toggle" hidden>
+<div class="mobile-nav"><ul><li><a href="index.html">الرئيسية</a></li><li><a href="world-libraries.html">عالم المكتبات</a></li><li><a href="cataloging.html">الفهرسة والتصنيف</a></li><li><a href="digital-libraries.html">المكتبات الرقمية</a></li><li><a href="heritage.html" aria-current="page">التراث المصري</a></li><li><a href="ai-information.html">الذكاء الاصطناعي والمعلومات</a></li><li><a href="student-library.html">مكتبة الطالب</a></li><li><a href="about.html">عن المنصة</a></li></ul></div>
+<script>
+(function(){var pages=[{"u":"index.html","t":"الرئيسية","d":"نظرة عامة على منصة مِداد وأقسامها"},{"u":"world-libraries.html","t":"عالم المكتبات","d":"تعريف المكتبة وأنواعها وتاريخها وخدماتها والبحث في الفهارس"},{"u":"cataloging.html","t":"الفهرسة والتصنيف","d":"وصف مصادر المعلومات وتنظيمها ونظام ديوي العشري ورحلة الكتاب"},{"u":"digital-libraries.html","t":"المكتبات الرقمية","d":"مميزات المكتبات الرقمية وعيوبها وأشهر المكتبات ومصادرها"},{"u":"heritage.html","t":"التراث المصري","d":"التراث المادي وغير المادي ودور المكتبات في حفظه"},{"u":"ai-information.html","t":"الذكاء الاصطناعي والمعلومات","d":"تطبيقات الذكاء الاصطناعي في المكتبات ومميزاته وتحدياته"},{"u":"student-library.html","t":"مكتبة الطالب","d":"خطوات البحث الجامعي ومهارات الدراسة والتحقق من المعلومات وتوثيق المراجع"},{"u":"about.html","t":"عن المنصة","d":"رسالة مِداد وأهدافها وإعداد المنصة وحقوق الاستخدام"}];var q=document.getElementById('q'),out=document.getElementById('results');
+if(!q||!out)return;
+function render(){var v=q.value.trim();if(!v){out.innerHTML='';return;}
+var hits=pages.filter(function(p){return (p.t+' '+p.d).indexOf(v)>-1;});
+out.innerHTML=hits.length?hits.map(function(p){return '<a href="'+p.u+'">'+p.t+'<span>'+p.d+'</span></a>';}).join(''):'<p class="search-empty">مفيش نتائج مطابقة. جرّب كلمة تانية.</p>';}
+q.addEventListener('input',render);q.addEventListener('search',render);})();
+</script>
+<main>
+<section class="page-hero">
+  <div class="hero-media" style="background-image:url('assets/img/heritage.jpg')"></div>
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <div class="breadcrumb"><a href="index.html">الرئيسية</a><span>/</span><span>التراث المصري</span></div>
+      
+      <h1>التراث المصري</h1>
+      <p>جزء مهم من الهوية الثقافية والحضارية لمصر، بيعكس تاريخ المجتمع وعاداته وتقاليده عبر العصور.</p>
+    </div>
+  </div>
+</section>
+<div class="wrap"><div class="lead-card"><strong>يُعد التراث المصري</strong> جزءًا مهمًا من الهوية الثقافية والحضارية لمصر، فهو يعكس تاريخ المجتمع وعاداته وتقاليده عبر العصور. ويشمل التراث المباني الأثرية والمساجد التاريخية والمخطوطات والحرف التقليدية والموروثات الشعبية التي انتقلت من جيل إلى آخر. وتهدف هذه الصفحة إلى التعريف بأهم مظاهر التراث المصري، ودور المكتبات ومراكز المعلومات في توثيقه وحفظه وإتاحته للأجيال القادمة.</div></div>
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><span class="kicker">النوعان</span><h2>نوعا التراث المصري</h2><p>ينقسم التراث المصري إلى نوعين أساسيين، يعبران عن تاريخ مصر وهويتها الثقافية.</p></div>
+    <div class="duo">
+      <div class="panel"><h3>التراث المادي</h3><p>يشمل الآثار والمباني التاريخية والمساجد القديمة والمخطوطات والتماثيل والأدوات التي استخدمها الإنسان في الماضي، مثل الأهرامات والمساجد الأثرية والقصور التاريخية.</p></div>
+      <div class="panel"><h3>التراث غير المادي</h3><p>يشمل العادات والتقاليد والفنون الشعبية والحرف اليدوية والأغاني والحكايات المتوارثة بين الأجيال، مثل صناعة الخيامية وفن التحطيب والاحتفالات الشعبية.</p></div>
+    </div>
+  </div>
+</section>
+<section class="section section-cream">
+  <div class="wrap">
+    <div class="section-head"><span class="kicker">مظاهر</span><h2>مظاهر من التراث المصري</h2><p>نماذج بتعبر عن تنوع التراث الفني والمعماري والحرفي في مصر.</p></div>
+    <div class="cards">
+      <div class="card"><span class="card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 5.2a3.5 3.5 0 0 1 0 6.6M17.5 20a6.5 6.5 0 0 0-2-4.7"/></svg></span>
+      <h3>التنورة المصرية</h3>
+      <p>من الفنون الأدائية الشعبية المعروفة في مصر، وتتميز بالحركة الدائرية والملابس الملونة، وتعبر عن جانب من التراث الفني والثقافي المصري.</p>
+      </div>
+      <div class="card"><span class="card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 13 9 5 9-5"/></svg></span>
+      <h3>فن الخيامية</h3>
+      <p>حرفة يدوية مصرية تعتمد على زخرفة الأقمشة وتطريزها بأشكال وألوان متنوعة، وتُعد من الفنون الشعبية التي تعبر عن مهارة الحرفيين المصريين.</p>
+      </div>
+      <div class="card"><span class="card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M12 3l8 5H4z"/></svg></span>
+      <h3>شارع المعز بالقاهرة</h3>
+      <p>يضم مجموعة مميزة من المباني والآثار الإسلامية التاريخية، ويُظهر جمال العمارة والزخارف التي تميزت بها القاهرة عبر العصور.</p>
+      </div>
+      <div class="card"><span class="card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18-3-3-3-15 0-18"/></svg></span>
+      <h3>الأهرامات وأبو الهول</h3>
+      <p>من أشهر المعالم الأثرية في مصر، وتعكس عظمة الحضارة المصرية القديمة وتقدمها في الهندسة والعمارة.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="head-start"><span class="kicker">الدور</span><h2>دور المكتبات في حفظ التراث المصري</h2><p>المكتبات ومراكز المعلومات بتساهم في حفظ التراث من خلال العمل على مصادره.</p></div>
+    <div class="duo">
+      <div class="panel"><ul class="bullets"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>جمع المصادر التاريخية المتعلقة بالتراث</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>فهرستها وتصنيفها لتصبح قابلة للبحث</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>رقمنتها لتسهيل الوصول إليها وحمايتها</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>إتاحتها للباحثين والأجيال القادمة</span></li></ul></div>
+      <div class="panel panel-navy"><div class="quote">يسعى موقع مِداد إلى إبراز أهمية التراث المصري ودور المكتبات ومراكز المعلومات في الحفاظ عليه للأجيال القادمة. فمن خلال جمع المصادر التاريخية وفهرستها وتصنيفها ورقمنتها، يمكن تسهيل الوصول إلى المعلومات التراثية ودعم البحث العلمي ونشر المعرفة بتاريخ مصر وحضارتها.<br><br><strong>حفظ التراث مسؤولية مشتركة، والمعرفة هي الطريق إلى صون هويتنا الثقافية.</strong></div></div>
+    </div>
+  </div>
+</section>
+<section class="section section-cream">
+  <div class="wrap">
+    <div class="section-head"><span class="kicker">أقسام ذات صلة</span><h2>كمّل من هنا</h2></div>
+    <div class="related"><a href="cataloging.html">الفهرسة والتصنيف <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><a href="digital-libraries.html">المكتبات الرقمية <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><a href="world-libraries.html">عالم المكتبات <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">م</span>
+          <span class="brand-text"><span class="brand-name">مِداد</span><span class="brand-sub">MIDAD</span></span>
+        </a>
+        <p>منصة معرفية تعليمية في علم المكتبات والمعلومات، الفهرسة والتصنيف، المكتبات الرقمية، التراث المصري، والذكاء الاصطناعي في إدارة المعلومات.</p>
+      </div>
+      <div class="footer-col">
+        <h3>الأقسام</h3>
+        <ul><li><a href="world-libraries.html">عالم المكتبات</a></li><li><a href="cataloging.html">الفهرسة والتصنيف</a></li><li><a href="digital-libraries.html">المكتبات الرقمية</a></li><li><a href="heritage.html">التراث المصري</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h3>المنصة</h3>
+        <ul><li><a href="ai-information.html">الذكاء الاصطناعي والمعلومات</a></li><li><a href="student-library.html">مكتبة الطالب</a></li><li><a href="about.html">عن المنصة</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h3>تواصل</h3>
+        <ul class="footer-contact">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7.5 9 6 9-6"/></svg><a href="mailto:youssef10md7@gmail.com">youssef10md7@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 مِداد — كل الحقوق محفوظة</span>
+      <span>إعداد وتصميم: يوسف محمد محمود وعمرو خالد فتحي</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

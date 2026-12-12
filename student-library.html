@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مكتبة الطالب | مِداد</title>
+<meta name="description" content="خطوات إعداد البحث الجامعي، ومهارات الدراسة، والتحقق من المعلومات، والأمانة العلمية، وأدوات مفيدة للطالب.">
+<meta property="og:title" content="مكتبة الطالب | مِداد">
+<meta property="og:site_name" content="مِداد | MIDAD">
+<meta property="og:locale" content="ar_EG">
+<meta name="theme-color" content="#111c32">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="خطوات إعداد البحث الجامعي، ومهارات الدراسة، والتحقق من المعلومات، والأمانة العلمية، وأدوات مفيدة للطالب.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://midad-topaz.vercel.app/assets/img/og.jpg">
+<meta property="og:url" content="https://midad-topaz.vercel.app/student-library.html">
+<link rel="canonical" href="https://midad-topaz.vercel.app/student-library.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">م</span>
+      <span class="brand-text"><span class="brand-name">مِداد</span><span class="brand-sub">MIDAD</span></span>
+    </a>
+    <nav class="nav"><a href="index.html">الرئيسية</a><a href="world-libraries.html">عالم المكتبات</a><a href="cataloging.html">الفهرسة والتصنيف</a><a href="digital-libraries.html">المكتبات الرقمية</a><a href="heritage.html">التراث المصري</a><a href="ai-information.html">الذكاء الاصطناعي والمعلومات</a><a href="student-library.html" aria-current="page">مكتبة الطالب</a><a href="about.html">عن المنصة</a></nav>
+    <div class="header-tools">
+      <label class="icon-btn" for="search-toggle" title="بحث في الموقع" aria-label="بحث في الموقع"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></label>
+      <label class="menu-label" for="menu-toggle" aria-label="القائمة"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></label>
+    </div>
+  </div>
+</header>
+<input type="checkbox" id="search-toggle" class="menu-toggle" hidden>
+<div class="search-panel">
+  <div class="wrap">
+    <div class="search-box">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+      <input id="q" type="search" placeholder="دوّر على قسم أو موضوع…" aria-label="بحث في الموقع">
+    </div>
+    <div class="search-results" id="results"></div>
+  </div>
+</div>
+<input type="checkbox" id="menu-toggle" class="menu-toggle" hidden>
+<div class="mobile-nav"><ul><li><a href="index.html">الرئيسية</a></li><li><a href="world-libraries.html">عالم المكتبات</a></li><li><a href="cataloging.html">الفهرسة والتصنيف</a></li><li><a href="digital-libraries.html">المكتبات الرقمية</a></li><li><a href="heritage.html">التراث المصري</a></li><li><a href="ai-information.html">الذكاء الاصطناعي والمعلومات</a></li><li><a href="student-library.html" aria-current="page">مكتبة الطالب</a></li><li><a href="about.html">عن المنصة</a></li></ul></div>
+<script>
+(function(){var pages=[{"u":"index.html","t":"الرئيسية","d":"نظرة عامة على منصة مِداد وأقسامها"},{"u":"world-libraries.html","t":"عالم المكتبات","d":"تعريف المكتبة وأنواعها وتاريخها وخدماتها والبحث في الفهارس"},{"u":"cataloging.html","t":"الفهرسة والتصنيف","d":"وصف مصادر المعلومات وتنظيمها ونظام ديوي العشري ورحلة الكتاب"},{"u":"digital-libraries.html","t":"المكتبات الرقمية","d":"مميزات المكتبات الرقمية وعيوبها وأشهر المكتبات ومصادرها"},{"u":"heritage.html","t":"التراث المصري","d":"التراث المادي وغير المادي ودور المكتبات في حفظه"},{"u":"ai-information.html","t":"الذكاء الاصطناعي والمعلومات","d":"تطبيقات الذكاء الاصطناعي في المكتبات ومميزاته وتحدياته"},{"u":"student-library.html","t":"مكتبة الطالب","d":"خطوات البحث الجامعي ومهارات الدراسة والتحقق من المعلومات وتوثيق المراجع"},{"u":"about.html","t":"عن المنصة","d":"رسالة مِداد وأهدافها وإعداد المنصة وحقوق الاستخدام"}];var q=document.getElementById('q'),out=document.getElementById('results');
+if(!q||!out)return;
+function render(){var v=q.value.trim();if(!v){out.innerHTML='';return;}
+var hits=pages.filter(function(p){return (p.t+' '+p.d).indexOf(v)>-1;});
+out.innerHTML=hits.length?hits.map(function(p){return '<a href="'+p.u+'">'+p.t+'<span>'+p.d+'</span></a>';}).join(''):'<p class="search-empty">مفيش نتائج مطابقة. جرّب كلمة تانية.</p>';}
+q.addEventListener('input',render);q.addEventListener('search',render);})();
+</script>
+<main>
+<section class="page-hero">
+  <div class="hero-media" style="background-image:url('assets/img/hero-library.jpg')"></div>
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <div class="breadcrumb"><a href="index.html">الرئيسية</a><span>/</span><span>مكتبة الطالب</span></div>
+      
+      <h1>مكتبة الطالب</h1>
+      <p>مساحتك المعرفية اللي بتساعدك على تطوير مهاراتك الدراسية والبحثية.</p>
+    </div>
+  </div>
+</section>
+<div class="wrap"><div class="lead-card"><strong>مرحبًا بك في مكتبة الطالب</strong> من منصة مِداد. هتلاقي هنا إرشادات عملية للبحث العلمي، وإعداد الأبحاث والتكليفات الجامعية، وتنظيم المراجع وتوثيق المصادر، بالإضافة إلى أدوات ومواقع مفيدة للمذاكرة والوصول إلى المعلومات الموثوقة. هدفنا إنك تتعلم إزاي تبحث، وتفهم، وتنظم معلوماتك، وتستخدمها بطريقة صحيحة في دراستك الجامعية.</div></div>
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><span class="kicker">الخطوات</span><h2>إزاي تعمل بحث جامعي ناجح؟</h2><p>إعداد البحث الجامعي مش مجرد تجميع معلومات، لكنه عملية منظمة بتبدأ بتحديد الموضوع وتنتهي بكتابة النتائج وتوثيق المصادر.</p></div>
+    <div class="steps"><div class="step">
+        <span class="step-num">1</span>
+        <div><h3>اختيار الموضوع</h3><p>حدّد موضوعًا واضحًا ومناسبًا للتكليف.</p></div>
+      </div><div class="step">
+        <span class="step-num">2</span>
+        <div><h3>تحديد هدف البحث</h3><p>اعرف الأسئلة اللي عايز البحث يجاوب عنها.</p></div>
+      </div><div class="step">
+        <span class="step-num">3</span>
+        <div><h3>جمع المعلومات</h3><p>استخدم الكتب والمقالات العلمية والمواقع الموثوقة.</p></div>
+      </div><div class="step">
+        <span class="step-num">4</span>
+        <div><h3>تنظيم المحتوى</h3><p>قسّم البحث إلى مقدمة وعناصر رئيسية وخاتمة.</p></div>
+      </div><div class="step">
+        <span class="step-num">5</span>
+        <div><h3>كتابة البحث</h3><p>اعرض المعلومات بأسلوبك، مع توضيح الأفكار والاستشهاد بالمصادر.</p></div>
+      </div><div class="step">
+        <span class="step-num">6</span>
+        <div><h3>توثيق المراجع</h3><p>سجّل بيانات كل مصدر استخدمته.</p></div>
+      </div><div class="step">
+        <span class="step-num">7</span>
+        <div><h3>المراجعة النهائية</h3><p>راجع اللغة والتنسيق وتأكد من صحة المعلومات.</p></div>
+      </div><div class="step step-tip">
+        <span class="step-num"></span>
+        <div><h3>نصيحة</h3><p>لا تعتمد على مصدر واحد، وابدأ دائمًا بتحديد الكلمات المفتاحية قبل البحث.</p></div>
+      </div></div>
+  </div>
+</section>
+<section class="section section-cream">
+  <div class="wrap">
+    <div class="section-head"><span class="kicker">المهارات</span><h2>مهارات وأدوات يحتاجها كل طالب جامعي</h2><p>أربع مهارات بتفرق في الدراسة والبحث.</p></div>
+    <div class="cards">
+      <a class="card" href="world-libraries.html"><span class="card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m14 6 4 4"/></svg></span>
+      <h3>تنظيم المذاكرة</h3>
+      <p>نظّم محاضراتك وملاحظاتك، وقسّم المهام الكبيرة إلى خطوات صغيرة، وحدّد وقتًا مناسبًا لكل مهمة.</p>
+      <span class="card-link">اكتشف <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a>
+      <a class="card" href="cataloging.html"><span class="card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></span>
+      <h3>البحث العلمي</h3>
+      <p>تعلّم كيفية اختيار موضوع البحث، وتحديد الكلمات المفتاحية، والوصول إلى الكتب والمقالات.</p>
+      <span class="card-link">اكتشف <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a>
+      <a class="card" href="digital-libraries.html"><span class="card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
+      <h3>استخدام المكتبات الرقمية</h3>
+      <p>استفد من الكتب الإلكترونية وقواعد البيانات والفهارس الرقمية للوصول إلى المعلومات من أي مكان.</p>
+      <span class="card-link">اكتشف <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a>
+      <a class="card" href="heritage.html"><span class="card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5h5.5A3.5 3.5 0 0 1 13 8v12a2.5 2.5 0 0 0-2.5-2.5H4z"/><path d="M20 4.5h-5.5A3.5 3.5 0 0 0 11 8v12a2.5 2.5 0 0 1 2.5-2.5H20z"/></svg></span>
+      <h3>توثيق المراجع</h3>
+      <p>سجّل بيانات الكتب والمقالات التي استخدمتها، واذكر المصادر داخل البحث وفي قائمة المراجع حفاظًا على الأمانة العلمية.</p>
+      <span class="card-link">اكتشف <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a>
+    </div>
+  </div>
+</section>
+<section class="section check-band">
+  <div class="wrap check-grid">
+    <div>
+      <span class="kicker">جوهرة أساسية</span>
+      <h2>التحقق من المعلومات</h2>
+      <p>مش كل معلومة بنلاقيها على الإنترنت بتكون صحيحة، وعشان كده لازم نتأكد من موثوقية المصدر قبل استخدامه في الأبحاث والتكليفات الجامعية.</p>
+    </div>
+    <div class="check-list"><div class="check-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18-3-3-3-15 0-18"/></svg><div><h3>مصدر المعلومة</h3><p>هل المعلومة منشورة في موقع رسمي أو مؤسسة علمية موثوقة؟</p></div></div><div class="check-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 5.2a3.5 3.5 0 0 1 0 6.6M17.5 20a6.5 6.5 0 0 0-2-4.7"/></svg><div><h3>اسم المؤلف</h3><p>هل الكاتب متخصص في الموضوع؟</p></div></div><div class="check-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><h3>تاريخ النشر</h3><p>هل المعلومات حديثة ومناسبة لموضوع البحث؟</p></div></div><div class="check-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 13.5a4.5 4.5 0 0 0 6.4 0l1.8-1.8a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M13.5 10.5a4.5 4.5 0 0 0-6.4 0l-1.8 1.8a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg><div><h3>الأدلة والمراجع</h3><p>هل المعلومة مدعومة بأدلة ومصادر يمكن الرجوع إليها؟</p></div></div><div class="check-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><div><h3>مقارنة المعلومات</h3><p>هل توجد مصادر موثوقة أخرى تؤكد المعلومة نفسها؟</p></div></div></div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="head-start"><span class="kicker">الأمانة العلمية</span><h2>الأمانة العلمية وحقوق الملكية الفكرية</h2><p>من أهم المبادئ التي يجب على كل طالب جامعي الالتزام بها عند إعداد الأبحاث والتكليفات.</p></div>
+    <div class="duo">
+      <div class="panel"><h3>ما المقصود بالسرقة الأدبية؟</h3><p>هي استخدام كلمات أو أفكار أو أعمال شخص آخر وتقديمها على أنها عمل شخصي، دون الإشارة إلى المصدر الأصلي.</p><div class="callout" style="margin-top:16px"><strong>مهم:</strong> تغيير بعض الكلمات في نص منقول لا يُغني عن توثيق المصدر، حتى لو أعدت صياغة الفكرة بأسلوبك.</div></div>
+      <div class="panel"><h3>إزاي تحافظ على الأمانة العلمية؟</h3><ul class="bullets"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>اكتب الأفكار بأسلوبك بعد فهمها جيدًا</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>ضع علامات الاقتباس عند نقل نص حرفي</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>وثّق الكتب والمقالات والمواقع التي اعتمدت عليها</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>أضف قائمة بالمراجع في نهاية البحث</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>لا تنسب أفكار الآخرين أو أعمالهم إلى نفسك</span></li></ul></div>
+    </div>
+  </div>
+</section>
+<section class="section section-cream">
+  <div class="wrap">
+    <div class="section-head"><span class="kicker">مواقع وأدوات</span><h2>مواقع وأدوات تساعدك في دراستك</h2><p>احرص دائمًا على مراجعة موثوقية المعلومات قبل استخدامها في أبحاثك.</p></div>
+    <div class="tools">
+      <a class="tool" href="https://search.worldcat.org" target="_blank" rel="noopener">
+        <span class="tool-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18-3-3-3-15 0-18"/></svg></span>
+        <span>WorldCat<small>الفهرس العالمي</small></span>
+      </a>
+      <a class="tool" href="https://www.ekb.eg" target="_blank" rel="noopener">
+        <span class="tool-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 13.5a4.5 4.5 0 0 0 6.4 0l1.8-1.8a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M13.5 10.5a4.5 4.5 0 0 0-6.4 0l-1.8 1.8a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg></span>
+        <span>بنك المعرفة المصري<small>ekb.eg</small></span>
+      </a>
+      <a class="tool" href="https://scholar.google.com" target="_blank" rel="noopener">
+        <span class="tool-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></span>
+        <span>Google Scholar<small>scholar.google.com</small></span>
+      </a>
+      <a class="tool" href="https://www.zotero.org" target="_blank" rel="noopener">
+        <span class="tool-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5h5.5A3.5 3.5 0 0 1 13 8v12a2.5 2.5 0 0 0-2.5-2.5H4z"/><path d="M20 4.5h-5.5A3.5 3.5 0 0 0 11 8v12a2.5 2.5 0 0 1 2.5-2.5H20z"/></svg></span>
+        <span>Zotero<small>zotero.org</small></span>
+      </a>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><span class="kicker">أقسام ذات صلة</span><h2>كمّل من هنا</h2></div>
+    <div class="related"><a href="world-libraries.html">عالم المكتبات <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><a href="digital-libraries.html">المكتبات الرقمية <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><a href="ai-information.html">الذكاء الاصطناعي والمعلومات <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">م</span>
+          <span class="brand-text"><span class="brand-name">مِداد</span><span class="brand-sub">MIDAD</span></span>
+        </a>
+        <p>منصة معرفية تعليمية في علم المكتبات والمعلومات، الفهرسة والتصنيف، المكتبات الرقمية، التراث المصري، والذكاء الاصطناعي في إدارة المعلومات.</p>
+      </div>
+      <div class="footer-col">
+        <h3>الأقسام</h3>
+        <ul><li><a href="world-libraries.html">عالم المكتبات</a></li><li><a href="cataloging.html">الفهرسة والتصنيف</a></li><li><a href="digital-libraries.html">المكتبات الرقمية</a></li><li><a href="heritage.html">التراث المصري</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h3>المنصة</h3>
+        <ul><li><a href="ai-information.html">الذكاء الاصطناعي والمعلومات</a></li><li><a href="student-library.html">مكتبة الطالب</a></li><li><a href="about.html">عن المنصة</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h3>تواصل</h3>
+        <ul class="footer-contact">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7.5 9 6 9-6"/></svg><a href="mailto:youssef10md7@gmail.com">youssef10md7@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 مِداد — كل الحقوق محفوظة</span>
+      <span>إعداد وتصميم: يوسف محمد محمود وعمرو خالد فتحي</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
